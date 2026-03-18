@@ -1,0 +1,55 @@
+# 模型配置文件
+
+# YOLOv8-Pose (人体检测+姿态估计)
+body_pose:
+  model_name: "yolov8n-pose"
+  model_path: "models/body_pose/yolov8n-pose.onnx"
+  input_size: [640, 640]
+  confidence_threshold: 0.6
+  iou_threshold: 0.45
+  keypoint_indices:
+    left_wrist: 9
+    right_wrist: 10
+
+# OSNet (行人重识别)
+osnet:
+  model_path: "models/osnet/osnet.onnx"
+  input_size: [128, 64]
+  feature_dim: 512
+  match_threshold: 0.7
+
+# ByteTrack (多目标跟踪)
+tracking:
+  track_thresh: 0.6
+  track_buffer: 30
+  match_thresh: 0.8
+  lost_count_threshold: 30
+  iou_threshold: 0.3
+
+# RTMPose (手部21关键点)
+hand_pose:
+  model_path: "models/hand_pose/rtmpose_hand.onnx"
+  input_size: [256, 256]
+  confidence_threshold: 0.5
+  roi_size: 256
+
+# TSM-ResNet50 (时序动作识别)
+action_recognition:
+  model_path: "models/action_recog/tsm_resnet50.onnx"
+  input_size: [224, 224]
+  num_frames: 16
+  num_classes: 5
+  class_names:
+    0: "take_material"
+    1: "inspect_mark"
+    2: "insert_bolt"
+    3: "tighten_bolt"
+    4: "idle"
+
+# TensorRT优化配置
+tensorrt:
+  enabled: true
+  precision: "fp16"
+  batch_size: 1
+  workspace_size: 4096
+  dla_core: 0

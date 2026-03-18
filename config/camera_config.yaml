@@ -1,0 +1,36 @@
+# 相机配置文件
+
+camera:
+  # GigE Vision相机配置
+  type: "gige"  # gige/usb/mipi
+  ip: "192.168.1.100"  # GigE相机IP地址
+  port: 50000
+  width: 1920
+  height: 1080
+  fps: 30
+  pixel_format: "BGR8"  # BGR8/Mono8/RGB8
+  trigger_mode: "external"  # software/external/continuous
+  trigger_source: "Line0"
+
+  # 曝光和增益
+  exposure_time: 10000  # 微秒
+  gain: 1.0
+  gamma: 1.0
+
+  # 旋转和镜像
+  rotation: 0  # 0/90/180/270
+  flip_horizontal: false
+  flip_vertical: false
+
+# 光电传感器配置
+sensor:
+  type: "photoelectric"
+  io_port: "/dev/gpio0"  # GPIO端口
+  debounce_ms: 50  # 防抖时间
+  timeout_ms: 5000  # 超时时间
+
+# 缓冲区配置
+buffer:
+  frame_buffer_size: 30  # 帧缓冲队列大小
+  pre_trigger_frames: 5  # 触发前保留帧数
+  post_trigger_frames: 25  # 触发后保留帧数

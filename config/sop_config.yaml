@@ -1,0 +1,76 @@
+# SOP业务流程配置文件
+
+# FSM状态机配置
+fsm:
+  states:
+    - IDLE
+    - STEP1_TAKE
+    - STEP2_INSPECT
+    - STEP3_ASSEMBLE
+    - COMPLETE
+
+  # 状态转换规则
+  transitions:
+    IDLE:
+      - next: STEP1_TAKE
+        trigger: "take_material"
+        timeout_ms: 3000
+
+    STEP1_TAKE:
+      - next: STEP2_INSPECT
+        trigger: "inspect_mark"
+        timeout_ms: 5000
+      - next: IDLE  # 动作回退
+        trigger: "idle"
+        timeout_ms: 3000
+
+    STEP2_INSPECT:
+      - next: STEP3_ASSEMBLE
+        trigger: "insert_bolt"
+        timeout_ms: 5000
+      - next: STEP1_TAKE
+        trigger: "take_material"
+        timeout_ms: 3000
+
+    STEP3_ASSEMBLE:
+      - next: COMPLETE
+        trigger: "tighten_bolt"
+        timeout_ms: 5000
+      - next: STEP2_INSPECT
+        trigger: "inspect_mark"
+        timeout_ms: 3000
+
+    COMPLETE:
+      - next: IDLE
+        trigger: "idle"
+        timeout_ms: 5000
+
+# 告警规则配置
+alerts:
+  # 告警类型
+  types:
+    MISSED_ACTION: 1       # 漏检动作
+    SEQUENCE_ERROR: 2      # 顺序错误
+    TIMEOUT: 3             # 超时
+    TRACKING_LOST: 4       # 跟踪丢失
+
+  # 告警参数
+  missed_action_threshold: 2  # 连续漏检次数阈值
+  sequence_error_threshold: 3 # 顺序错误次数阈值
+  tracking_lost_timeout: 2000 # 跟踪丢失超时(ms)
+
+# 视频流配置
+video:
+  display_enabled: true
+  overlay_action: true
+  overlay_bbox: true
+  overlay_skeleton: true
+  fps_display: true
+
+# 日志配置
+logging:
+  log_level: "INFO"  # DEBUG/INFO/WARNING/ERROR
+  save_violations: true
+  violation_video_path: "logs/violations"
+  action_sequence_path: "logs/sequences"
+  stats_interval: 60  # 统计间隔(秒)
